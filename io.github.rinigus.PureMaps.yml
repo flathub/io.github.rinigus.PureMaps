@@ -1,6 +1,6 @@
 app-id: io.github.rinigus.PureMaps
 runtime: org.kde.Platform
-runtime-version: 5.15-25.08
+runtime-version: '6.11'
 sdk: org.kde.Sdk
 command: io.github.rinigus.PureMaps
 
@@ -31,54 +31,44 @@ modules:
       - -DBUILD_TESTS=OFF
       - -DBUILD_SHARED_LIBS=ON
       - -DBUILD_EXAMPLES=OFF
+      - -DCMAKE_CXX_STANDARD=17
     sources:
       - type: git
         url: https://github.com/google/s2geometry.git
-        commit: 713f9c27fed3085cc8dcf18a9d664c39227a0c45
-
-  - name: nemodbus
-    buildsystem: qmake
-    sources:
-      - type: archive
-        url: https://github.com/sailfishos/nemo-qml-plugin-dbus/archive/refs/tags/2.1.27.tar.gz
-        sha256: d4952879578dc3be3bd805d9389bf514c870987c74b7121320ea98faefa95031
-      - type: patch
-        path: patches/nemodbus-qmake.patch
+        commit: 7c960800b9b4af751ea5e6788f8d04442d7f6af4
 
   - name: pyotherside
     buildsystem: qmake
     sources:
       - type: archive
-        url: https://github.com/thp/pyotherside/archive/1.5.9.tar.gz
-        sha256: 189cb0b973e40fcb6b95fd51b0bcd6cc8494b514d49ffe966ec488cf05bbf51e
+        url: https://github.com/thp/pyotherside/archive/refs/tags/1.6.2.tar.gz
+        sha256: 9afe075f165c78ec584892887a6411fe1476f2115cf3bba026105bde29292a4b
       - type: patch
         path: patches/pyotherside-qmake.patch
-
-  - python3-pyxdg.json
 
   - name: maplibre-gl-native-qt
     buildsystem: cmake-ninja
     config-opts:
-      - -DMLN_QT_WITH_WIDGETS=OFF
+      - -DMLN_QT_WITH_WIDGETS=ON
       - -DMLN_QT_WITH_LOCATION=OFF
       - -DMLN_QT_WITH_INTERNAL_ICU=ON
       - -DMLN_WITH_WERROR=OFF
-    post-install:
-      - ln -s /app/include/qt5/* /app/include
+      - -DCMAKE_CXX_FLAGS_INIT=-include cstdint
     sources:
       - type: git
         url: https://github.com/maplibre/maplibre-native-qt.git
-        commit: e7114dec7f504b26b9f6acbc2a94645bc0535bd6
+        commit: d929c783737120787b43417d9ef05da88da75dfd
         disable-shallow-clone: true
 
   - name: mapbox-gl-qml
     buildsystem: cmake-ninja
     config-opts:
+      - -DQT_VERSION_MAJOR=6
       - -DQT_INSTALL_QML=/app/lib/qml
     sources:
       - type: git
         url: https://github.com/rinigus/mapbox-gl-qml.git
-        commit: 7cb85afbf26369db3698ff34af84436cb0d897e7
+        commit: 79e0cccea5720b6937c39ce33dc7159df63225fa
 
   - name: mimic1
     build-options:
@@ -120,18 +110,14 @@ modules:
     buildsystem: cmake-ninja
     builddir: true
     config-opts:
-      - -DFLAVOR=kirigami
+      - -DFLAVOR=kirigami6
       - -DAPP_NAME=io.github.rinigus.PureMaps
       - -DUSE_BUNDLED_GPXPY=ON
-      - -DMAPMATCHING_CHECK_RUNTIME=OFF
-      - -DMAPMATCHING_AVAILABLE=ON
       - -DUSE_BUNDLED_GEOCLUE2=ON
-    post-install:
-      - ln -s /app/share /app/usr
     sources:
       - type: git
         url: https://github.com/rinigus/pure-maps.git
-        commit: ccf72d813e868347b0c4cef595e3b6cbcaf8bfb4
+        commit: ec2bc4eedd12823ccfbc4ecf0314e582b65b3f06
       - type: file
         path: apikeys.py
         dest: tools
