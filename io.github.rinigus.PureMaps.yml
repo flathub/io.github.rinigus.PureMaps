@@ -117,7 +117,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/rinigus/pure-maps.git
-        commit: ec2bc4eedd12823ccfbc4ecf0314e582b65b3f06
+        commit: 8645aa4801c26309679115c7898b489c448ecd33
       - type: file
         path: apikeys.py
         dest: tools
